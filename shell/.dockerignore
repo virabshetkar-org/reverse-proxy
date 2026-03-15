@@ -1,0 +1,7 @@
+.vscode/
+.git/
+.editorconfig
+.gitignore
+README.md
+node_modules/
+
