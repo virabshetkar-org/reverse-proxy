@@ -1,6 +1,8 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { appConfig } from './app/app.config';
+import { createAppConfig } from './app/app.config';
 import { App } from './app/app';
+import { MFEConfig } from './config';
 
-bootstrapApplication(App, appConfig)
-  .catch((err) => console.error(err));
+export const bootstrapApp = async (mfeConfig: MFEConfig) => {
+  await bootstrapApplication(App, createAppConfig(mfeConfig)).catch(console.error);
+};

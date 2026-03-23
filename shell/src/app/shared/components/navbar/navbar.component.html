@@ -1,0 +1,9 @@
+<nav>
+  <ul>
+    @for (link of links; track $index) {
+      <li>
+        <a [routerLink]="link.path">{{ link.name | titlecase }}</a>
+      </li>
+    }
+  </ul>
+</nav>

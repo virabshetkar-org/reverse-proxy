@@ -1,12 +1,21 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZonelessChangeDetection } from '@angular/core';
+import {
+  ApplicationConfig,
+  provideBrowserGlobalErrorListeners,
+  provideZonelessChangeDetection,
+} from '@angular/core';
 import { provideRouter } from '@angular/router';
 
-import { routes } from './app.routes';
+import { getRoutesFromMFEConfig, MFEConfig } from '../config';
+import { MFE_CONFIG } from './shared/components/navbar/navbar.component';
 
-export const appConfig: ApplicationConfig = {
-  providers: [
-    provideBrowserGlobalErrorListeners(),
-    provideZonelessChangeDetection(),
-    provideRouter(routes)
-  ]
+export const createAppConfig = (mfeConfig: MFEConfig) => {
+  const appConfig: ApplicationConfig = {
+    providers: [
+      provideBrowserGlobalErrorListeners(),
+      provideZonelessChangeDetection(),
+      provideRouter(getRoutesFromMFEConfig(mfeConfig)),
+      { provide: MFE_CONFIG, useValue: mfeConfig },
+    ],
+  };
+  return appConfig;
 };

@@ -1,14 +1,14 @@
 services:
   reverse-proxy:
     container_name: reverse-proxy
-    image: virabshetkar/reverse-proxy
+    image: virabshetkar/reverse-proxy:latest
     build:
       context: ./shell
       dockerfile: ../Dockerfile
       args:
-        APP_NAME: shell
+        APP_NAME: ${APP_NAME:-shell}
     ports:
       - ${PORT:-8080}:80
     volumes:
-      - ${CONFIG_PATH:-./nginx/conf.d/}:/etc/nginx/conf.d/:ro
-      - ../configs/region-one/frontend/:/usr/share/nginx/config/:ro
+      - ${NGINX_CONFIG_PATH:?NGINX_CONFIG_PATH is required}:/etc/nginx/conf.d/:ro
+      - ${APP_CONFIG_PATH:?APP_CONFIG_PATH is required}:/usr/share/nginx/config/:ro
